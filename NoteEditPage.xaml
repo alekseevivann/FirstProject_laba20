@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FirstProject.NoteEditPage"
+             Title="Редактирование заметки">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Заголовок:" />
+            <Entry x:Name="titleEntry" 
+                   Placeholder="Введите заголовок"
+                   TextChanged="OnTextChanged"
+                   FontFamily="Arial"
+                   IsTextPredictionEnabled="True"
+                   IsSpellCheckEnabled="True"
+                   ClearButtonVisibility="WhileEditing" />
+
+            <Label Text="Текст заметки:" />
+            <Editor x:Name="contentEditor" 
+                    Placeholder="Введите текст заметки"
+                    TextChanged="OnTextChanged"
+                    FontFamily="Arial"
+                    AutoSize="TextChanges"
+                    MinimumHeightRequest="200"
+                    IsSpellCheckEnabled="True"
+                    IsTextPredictionEnabled="True" />
+            
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button x:Name="saveButton"
+                        Text="Сохранить"
+                        Clicked="OnSaveClicked"
+                        IsEnabled="False"
+                        Grid.Column="0" />
+
+                <Button Text="Отмена"
+                        Clicked="OnCancelClicked"
+                        Grid.Column="1" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
